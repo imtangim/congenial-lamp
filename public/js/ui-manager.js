@@ -90,6 +90,10 @@ class UIManager {
             this.elements.chatInterface.style.flexDirection = 'column';
         }
         
+        // Hide all mobile content areas when chatting
+        const mobileContents = document.querySelectorAll('.mobile-content');
+        mobileContents.forEach(content => content.style.display = 'none');
+        
         this.currentConversation = conversation;
         this.updateChatHeader(conversation);
     }
@@ -100,6 +104,17 @@ class UIManager {
             this.elements.welcomeScreen.style.display = 'flex';
             this.elements.chatInterface.style.display = 'none';
         }
+        
+        // Show mobile content areas again when returning to welcome screen
+        const mobileContents = document.querySelectorAll('.mobile-content');
+        mobileContents.forEach(content => content.style.display = 'none');
+        
+        // Show the active mobile tab content
+        const activeMobileContent = document.querySelector('.mobile-content.active');
+        if (activeMobileContent) {
+            activeMobileContent.style.display = 'block';
+        }
+        
         this.currentConversation = null;
     }
     
@@ -218,5 +233,36 @@ class UIManager {
                 this.elements.sidebar.classList.remove('active');
             }
         }
+    }
+    
+    // Mobile tab switching
+    showMobileTab(tabName) {
+        // Hide all mobile content
+        const mobileContents = document.querySelectorAll('.mobile-content');
+        mobileContents.forEach(content => content.classList.remove('active'));
+        
+        // Remove active class from all tabs
+        const mobileTabs = document.querySelectorAll('.mobile-tab');
+        mobileTabs.forEach(tab => tab.classList.remove('active'));
+        
+        // Show selected content and activate tab
+        const selectedContent = document.getElementById(`mobile${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`);
+        const selectedTab = document.querySelector(`[onclick="showMobileTab('${tabName}')"]`);
+        
+        if (selectedContent) selectedContent.classList.add('active');
+        if (selectedTab) selectedTab.classList.add('active');
+        
+        // Store the active tab in localStorage for persistence
+        localStorage.setItem('activeMobileTab', tabName);
+        
+        // Load content for the selected tab
+        this.loadMobileTabContent(tabName);
+    }
+    
+    // Load content for mobile tabs
+    loadMobileTabContent(tabName) {
+        // Don't show loading messages - let the main app populate content
+        // The content will be loaded when the app initializes
+        console.log('Mobile tab switched to:', tabName);
     }
 }

@@ -49,6 +49,19 @@ function toggleSidebar() {
     }
 }
 
+function showMobileTab(tabName) {
+    console.log('showMobileTab called with:', tabName);
+    if (chatApp && chatApp.ui) {
+        try {
+            chatApp.ui.showMobileTab(tabName);
+        } catch (error) {
+            console.error('Error in showMobileTab:', error);
+        }
+    } else {
+        console.warn('ChatApp or UI not available');
+    }
+}
+
 function closeImageModal() {
     console.log('closeImageModal called');
     if (chatApp && chatApp.ui) {

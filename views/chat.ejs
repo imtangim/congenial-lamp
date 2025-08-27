@@ -12,7 +12,10 @@
         <div class="sidebar-tabs">
             <button class="tab-btn active" onclick="switchTab('conversations')">💬 Chats</button>
             <button class="tab-btn" onclick="switchTab('friends')">👥 Friends</button>
-            <button class="tab-btn" onclick="switchTab('requests')">📨 Requests</button>
+            <button class="tab-btn" onclick="switchTab('requests')">
+                📨 Requests
+                <span class="notification-dot" id="sidebarRequestDot" style="display: none;"></span>
+            </button>
         </div>
         
         <div class="conversations-list active" id="conversationsList">
@@ -36,9 +39,14 @@
                 <p>Add friends, send requests, and start meaningful conversations. Select a chat from the sidebar to begin messaging.</p>
             </div>
             <div class="mobile-actions">
-                <button class="btn btn-primary mobile-menu-btn" onclick="toggleSidebar()">
-                    📱 Open Menu
-                </button>
+                <div class="mobile-tabs">
+                    <button class="mobile-tab active" onclick="showMobileTab('conversations')">💬 Chats</button>
+                    <button class="mobile-tab" onclick="showMobileTab('friends')">👥 Friends</button>
+                    <button class="mobile-tab" onclick="showMobileTab('requests')">
+                        📨 Requests
+                        <span class="notification-dot" id="mobileRequestDot" style="display: none;"></span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -54,6 +62,7 @@
                         <span id="statusText">Online</span>
                     </span>
                 </div>
+                <a href="/logout" class="logout-btn">Logout</a>
             </div>
             
             <div class="messages-container" id="messagesContainer">
@@ -79,6 +88,34 @@
                         <button class="btn btn-primary" id="sendBtn">Send</button>
                     </div>
                 </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Content Areas -->
+        <div id="mobileConversations" class="mobile-content active">
+            <div class="mobile-content-header">
+                <h3>💬 Your Conversations</h3>
+            </div>
+            <div class="mobile-conversations-list" id="mobileConversationsList">
+                <!-- Mobile conversations will be loaded here -->
+            </div>
+        </div>
+        
+        <div id="mobileFriends" class="mobile-content">
+            <div class="mobile-content-header">
+                <h3>👥 Your Friends</h3>
+            </div>
+            <div class="mobile-friends-list" id="mobileFriendsList">
+                <!-- Mobile friends will be loaded here -->
+            </div>
+        </div>
+        
+        <div id="mobileRequests" class="mobile-content">
+            <div class="mobile-content-header">
+                <h3>📨 Friend Requests</h3>
+            </div>
+            <div class="mobile-requests-list" id="mobileRequestsList">
+                <!-- Mobile requests will be loaded here -->
             </div>
         </div>
     </div>

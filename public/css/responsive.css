@@ -86,6 +86,29 @@
         display: block;
     }
     
+    /* Show mobile tabs on mobile */
+    .mobile-tabs {
+        display: flex;
+    }
+    
+    /* Hide sidebar on mobile by default */
+    .sidebar {
+        display: none;
+    }
+    
+    /* Show mobile content areas only on mobile */
+    .mobile-content {
+        display: block;
+    }
+    
+    .mobile-content.active {
+        display: block;
+    }
+    
+    .mobile-content:not(.active) {
+        display: none;
+    }
+    
     .overlay.active {
         display: block;
     }

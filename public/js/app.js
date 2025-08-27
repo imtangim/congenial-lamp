@@ -116,9 +116,19 @@ class ChatApp {
                 this.loadFriends(),
                 this.loadFriendRequests()
             ]);
+            
+            // Initialize mobile tab content
+            this.initializeMobileTabs();
         } catch (error) {
             console.error('Failed to load initial data:', error);
         }
+    }
+    
+    // Initialize mobile tabs
+    initializeMobileTabs() {
+        // Try to restore the last selected tab, or default to conversations
+        const lastTab = localStorage.getItem('activeMobileTab') || 'conversations';
+        this.ui.showMobileTab(lastTab);
     }
     
     // Load conversations
@@ -146,6 +156,7 @@ class ChatApp {
         try {
             this.friendRequests = await this.api.getFriendRequests();
             this.renderFriendRequests();
+            this.updateRequestNotifications();
         } catch (error) {
             console.error('Failed to load friend requests:', error);
         }
@@ -154,6 +165,26 @@ class ChatApp {
     // Render conversations list
     renderConversations() {
         const container = this.ui.elements.conversationsList;
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        if (this.conversations.length === 0) {
+            container.innerHTML = '<div style="padding: 1rem; text-align: center; color: #6c757d;">No conversations yet</div>';
+        } else {
+            this.conversations.forEach(conversation => {
+                const convDiv = this.createConversationElement(conversation);
+                container.appendChild(convDiv);
+            });
+        }
+        
+        // Also render mobile conversations
+        this.renderMobileConversations();
+    }
+    
+    // Render mobile conversations
+    renderMobileConversations() {
+        const container = document.getElementById('mobileConversationsList');
         if (!container) return;
         
         container.innerHTML = '';
@@ -191,7 +222,13 @@ class ChatApp {
         
         const preview = document.createElement('div');
         preview.className = 'conversation-preview';
-        preview.textContent = conversation.lastMessage || 'No messages yet';
+        if (conversation.lastMessage) {
+            preview.textContent = conversation.lastMessage;
+        } else if (conversation.messageType === 'image') {
+            preview.textContent = '📷 Image';
+        } else {
+            preview.textContent = 'Start a conversation';
+        }
         
         content.appendChild(name);
         content.appendChild(preview);
@@ -419,6 +456,7 @@ class ChatApp {
     handleFriendRequestReceived(data) {
         Utils.showNotification(`Friend request from ${data.fromUsername}`, 'info');
         this.loadFriendRequests();
+        this.updateRequestNotifications();
     }
     
     handleFriendRequestAccepted(data) {
@@ -444,6 +482,49 @@ class ChatApp {
     // Render friends list
     renderFriends() {
         const container = this.ui.elements.friendsList;
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        if (this.friends.length === 0) {
+            container.innerHTML = '<div style="padding: 1rem; text-align: center; color: #6c757d;">No friends yet</div>';
+        } else {
+            this.friends.forEach(friend => {
+                const friendDiv = document.createElement('div');
+                friendDiv.className = 'conversation-item';
+                friendDiv.onclick = (event) => this.startConversationWithFriend(friend, event);
+                
+                const avatar = document.createElement('div');
+                avatar.className = 'user-avatar';
+                avatar.textContent = friend.username.charAt(0).toUpperCase();
+                
+                const content = document.createElement('div');
+                content.className = 'conversation-content';
+                
+                const name = document.createElement('div');
+                name.className = 'conversation-name';
+                name.textContent = friend.username;
+                
+                const preview = document.createElement('div');
+                preview.className = 'conversation-preview';
+                preview.textContent = 'Click to start conversation';
+                
+                content.appendChild(name);
+                content.appendChild(preview);
+                
+                friendDiv.appendChild(avatar);
+                friendDiv.appendChild(content);
+                container.appendChild(friendDiv);
+            });
+        }
+        
+        // Also render mobile friends
+        this.renderMobileFriends();
+    }
+    
+    // Render mobile friends
+    renderMobileFriends() {
+        const container = document.getElementById('mobileFriendsList');
         if (!container) return;
         
         container.innerHTML = '';
@@ -540,6 +621,77 @@ class ChatApp {
                 requestDiv.appendChild(content);
                 container.appendChild(requestDiv);
             });
+        }
+        
+        // Also render mobile requests
+        this.renderMobileRequests();
+    }
+    
+    // Render mobile requests
+    renderMobileRequests() {
+        const container = document.getElementById('mobileRequestsList');
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        if (this.friendRequests.length === 0) {
+            container.innerHTML = '<div style="padding: 1rem; text-align: center; color: #6c757d;">No pending requests</div>';
+        } else {
+            this.friendRequests.forEach(request => {
+                const requestDiv = document.createElement('div');
+                requestDiv.className = 'conversation-item';
+                
+                const avatar = document.createElement('div');
+                avatar.className = 'user-avatar';
+                avatar.textContent = request.fromUsername.charAt(0).toUpperCase();
+                
+                const content = document.createElement('div');
+                content.className = 'conversation-content';
+                
+                const name = document.createElement('div');
+                name.className = 'conversation-name';
+                name.textContent = request.fromUsername;
+                
+                const actions = document.createElement('div');
+                actions.className = 'request-actions';
+                
+                const acceptBtn = document.createElement('button');
+                acceptBtn.className = 'btn btn-sm btn-success';
+                acceptBtn.textContent = 'Accept';
+                acceptBtn.onclick = () => this.acceptFriendRequest(request.id);
+                
+                const declineBtn = document.createElement('button');
+                declineBtn.className = 'btn btn-sm btn-danger';
+                declineBtn.textContent = 'Decline';
+                declineBtn.onclick = () => this.declineFriendRequest(request.id);
+                
+                actions.appendChild(acceptBtn);
+                actions.appendChild(declineBtn);
+                
+                content.appendChild(name);
+                content.appendChild(actions);
+                
+                requestDiv.appendChild(avatar);
+                requestDiv.appendChild(content);
+                container.appendChild(requestDiv);
+            });
+        }
+    }
+    
+    // Update request notifications
+    updateRequestNotifications() {
+        const hasRequests = this.friendRequests.length > 0;
+        
+        // Update sidebar notification dot
+        const sidebarDot = document.getElementById('sidebarRequestDot');
+        if (sidebarDot) {
+            sidebarDot.style.display = hasRequests ? 'block' : 'none';
+        }
+        
+        // Update mobile notification dot
+        const mobileDot = document.getElementById('mobileRequestDot');
+        if (mobileDot) {
+            mobileDot.style.display = hasRequests ? 'block' : 'none';
         }
     }
     
