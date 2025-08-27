@@ -1,0 +1,94 @@
+<div class="chat-container">
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Friends & Chats</h2>
+            <p>Manage your connections and conversations</p>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" id="userSearch" placeholder="Search users...">
+        </div>
+        
+        <div class="sidebar-tabs">
+            <button class="tab-btn active" onclick="switchTab('conversations')">💬 Chats</button>
+            <button class="tab-btn" onclick="switchTab('friends')">👥 Friends</button>
+            <button class="tab-btn" onclick="switchTab('requests')">📨 Requests</button>
+        </div>
+        
+        <div class="conversations-list active" id="conversationsList">
+            <!-- Conversations will be loaded here -->
+        </div>
+        
+        <div class="friends-list" id="friendsList">
+            <!-- Friends will be loaded here -->
+        </div>
+        
+        <div class="requests-list" id="requestsList">
+            <!-- Friend requests will be loaded here -->
+        </div>
+    </div>
+
+    <div class="chat-main">
+        <div id="welcomeScreen" class="welcome-screen">
+            <div class="welcome-icon">💬</div>
+            <div class="welcome-text">
+                <h3>Welcome to Smart Chat</h3>
+                <p>Add friends, send requests, and start meaningful conversations. Select a chat from the sidebar to begin messaging.</p>
+            </div>
+            <div class="mobile-actions">
+                <button class="btn btn-primary mobile-menu-btn" onclick="toggleSidebar()">
+                    📱 Open Menu
+                </button>
+            </div>
+        </div>
+
+        <div id="chatInterface" class="chat-interface" style="display: none;">
+            <div class="chat-header">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    ☰
+                </button>
+                <div class="chat-info">
+                    <h3 id="chatTitle">💬 General Chat</h3>
+                    <span id="chatStatus" class="user-status">
+                        <div class="status-dot"></div>
+                        <span id="statusText">Online</span>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be loaded here -->
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator" style="display: none;"></div>
+            
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        class="message-input" 
+                        id="messageInput" 
+                        placeholder="Type your message..." 
+                        maxlength="1000"
+                        rows="1"
+                    ></textarea>
+                    <div class="action-buttons">
+                        <input type="file" id="imageInput" class="file-input" accept="image/*">
+                        <button class="btn btn-secondary" onclick="document.getElementById('imageInput').click()">
+                            📷
+                        </button>
+                        <button class="btn btn-primary" id="sendBtn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+    <img class="image-modal-content" id="modalImage">
+</div>
+
+<!-- Overlay for mobile -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>

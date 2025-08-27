@@ -1,0 +1,50 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to continue to Smart Chat</p>
+        </div>
+        
+        <% if (locals.error) { %>
+            <div class="alert alert-error">
+                <%= error %>
+            </div>
+        <% } %>
+        
+        <form class="auth-form" method="POST" action="/login">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/register">Sign up</a></p>
+        </div>
+        
+        <div class="demo-info">
+            <h3>Demo Accounts</h3>
+            <div class="demo-accounts">
+                <div class="demo-account">
+                    <strong>Username:</strong> demo<br>
+                    <strong>Password:</strong> 123456
+                </div>
+                <div class="demo-account">
+                    <strong>Username:</strong> alice<br>
+                    <strong>Password:</strong> 123456
+                </div>
+                <div class="demo-account">
+                    <strong>Username:</strong> bob<br>
+                    <strong>Password:</strong> 123456
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

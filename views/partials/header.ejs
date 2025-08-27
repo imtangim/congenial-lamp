@@ -1,0 +1,19 @@
+<header class="header">
+    <div class="header-content">
+        <h1 class="logo">
+            <span class="logo-icon">💬</span>
+            <span class="logo-text">Smart Chat & Friends</span>
+        </h1>
+        
+        <% if (locals.user) { %>
+            <div class="user-info">
+                <div class="user-status">
+                    <span class="username"><%= user.username %></span>
+                    <div class="status-dot online"></div>
+                </div>
+                <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        <% } %>
+    </div>
+</header>
